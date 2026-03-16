@@ -38,8 +38,8 @@ Source: "bin\Release\net8.0-windows7.0\AudioChanger.deps.json"; DestDir: "{app}"
 Source: "bin\Release\net8.0-windows7.0\AudioChanger.runtimeconfig.json"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\AudioChanger"; Filename: "{app}\AudioChanger.exe"; IconFilename: "{app}\AudioChanger.exe"
-Name: "{autodesktop}\AudioChanger"; Filename: "{app}\AudioChanger.exe"; Tasks: desktopicon
+Name: "{group}\AudioChanger"; Filename: "{app}\AudioChanger.exe"; Parameters: "--settings"; IconFilename: "{app}\AudioChanger.exe"
+Name: "{autodesktop}\AudioChanger"; Filename: "{app}\AudioChanger.exe"; Parameters: "--settings"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\AudioChanger.exe"; Description: "AudioChanger 실행"; Flags: nowait postinstall skipifsilent

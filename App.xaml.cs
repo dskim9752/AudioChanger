@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using AudioChanger.Services;
 using AudioChanger.Models;
 using Hardcodet.Wpf.TaskbarNotification;
@@ -25,17 +26,24 @@ namespace AudioChanger
             _configManager = new ConfigManager();
             _hotkeyManager = new HotkeyManager(_audioDeviceManager, _configManager);
 
-            // Load and apply configuration
+            // Sync config with registry state (don't modify registry on startup)
             var config = _configManager.LoadConfig();
-            _configManager.SetAutoStart(config.AutoStart);
+            bool registryAutoStart = _configManager.IsAutoStartEnabled();
+            if (config.AutoStart != registryAutoStart)
+            {
+                config.AutoStart = registryAutoStart;
+                _configManager.SaveConfig(config);
+            }
 
             // Initialize tray icon
             _notifyIcon = (TaskbarIcon)FindResource("NotifyIcon");
             _notifyIcon.TrayMouseDoubleClick += NotifyIcon_TrayMouseDoubleClick;
 
-            // Don't show main window on startup - run in background
-            // Uncomment the next line if you want to show settings on first run
-            // ShowSettingsWindow();
+            // Show settings window if --settings argument is passed
+            if (e.Args.Any(a => a.Equals("--settings", StringComparison.OrdinalIgnoreCase)))
+            {
+                ShowSettingsWindow();
+            }
         }
 
         private void Application_Exit(object sender, ExitEventArgs e)

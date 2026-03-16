@@ -65,15 +65,18 @@ namespace AudioChanger.Services
             {
                 var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(
                     @"Software\Microsoft\Windows\CurrentVersion\Run", true);
-                
+
                 if (key != null)
                 {
                     var appName = "AudioChanger";
-                    var appPath = System.Reflection.Assembly.GetExecutingAssembly().Location.Replace(".dll", ".exe");
 
                     if (enable)
                     {
-                        key.SetValue(appName, appPath);
+                        var appPath = Environment.ProcessPath;
+                        if (!string.IsNullOrEmpty(appPath))
+                        {
+                            key.SetValue(appName, $"\"{appPath}\"");
+                        }
                     }
                     else
                     {
